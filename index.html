@@ -8,7 +8,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#1350b8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1318" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231350B8'/%3E%3Cpath d='M18 8v11a5 5 0 0 1-5 5h-2' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='square'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='9' y1='9' x2='23' y2='23' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%235CBB84'/%3E%3Cstop offset='.52' stop-color='%232BB3A5'/%3E%3Cstop offset='1' stop-color='%233178C6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='7' fill='%231E1259'/%3E%3Ccircle cx='16' cy='16' r='7.6' fill='url(%23g)'/%3E%3Cg stroke='%23fff' stroke-width='.95' fill='none' opacity='.85'%3E%3Cellipse cx='16' cy='16' rx='2.95' ry='7.6'/%3E%3Cpath d='M8.4 16h15.2'/%3E%3C/g%3E%3Ccircle cx='23.4' cy='8.6' r='1.9' fill='%235CBB84'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -18,10 +18,26 @@
 <header class="site-head">
   <div class="wrap head-inner">
     <a class="brand" href="#top" aria-label="JustMe Digital Marketing Services — home">
-      <svg class="brand-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false">
-        <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="7.25" class="mk-plate"/>
-        <path d="M19 7.5v11.6a5.4 5.4 0 0 1-5.4 5.4H10.5" class="mk-j"/>
-        <path d="M7.5 12.5h5" class="mk-tick"/>
+      <svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="jm-globe" x1="8" y1="8.5" x2="24" y2="23.5" gradientUnits="userSpaceOnUse">
+            <stop class="mk-stop-1" offset="0"/>
+            <stop class="mk-stop-2" offset=".52"/>
+            <stop class="mk-stop-3" offset="1"/>
+          </linearGradient>
+        </defs>
+        <g class="mk-orbit">
+          <circle cx="16" cy="16" r="11.4" pathLength="100" stroke-dasharray="26 11 26 37"/>
+          <circle class="mk-node mk-node-a" cx="24.06" cy="7.94" r="1.75"/>
+          <circle class="mk-node mk-node-b" cx="27.4" cy="16" r="1.45"/>
+          <circle class="mk-node mk-node-c" cx="16" cy="27.4" r="1.6"/>
+          <circle class="mk-node mk-node-d" cx="4.6" cy="16" r="1.35"/>
+        </g>
+        <circle class="mk-sphere" cx="16" cy="16" r="8.1" fill="url(#jm-globe)"/>
+        <g class="mk-grid">
+          <ellipse cx="16" cy="16" rx="3.15" ry="8.1"/>
+          <path d="M7.9 16h16.2M9.35 11.3h13.3M9.35 20.7h13.3M16 7.9v16.2"/>
+        </g>
       </svg>
       <span class="brand-words">
         <span class="brand-name">JustMe</span>
@@ -197,10 +213,10 @@
           <li>
             <h3>Guards that refuse to boot</h3>
             <p>
-              At startup a process verifies that its declared tenant matches its database
-              schema, and that a development environment is not aimed at production data.
-              A mismatch is a crash, not a warning &mdash; loud failure beats silent
-              corruption.
+              At startup a process verifies that the tenant it declares matches the
+              database schema it was handed, and that its declared environment matches
+              the database behind it. A mismatch is a crash, not a warning &mdash; loud
+              failure beats silent corruption.
             </p>
           </li>
           <li>

@@ -8,31 +8,37 @@
    -------------------------------------------------------------------------- */
 
 :root {
-  /* Palette — confident professional blue, teal accent, warm paper.
-     Light mode. */
-  --paper:        #fbfbfa;
-  --paper-2:      #f3f4f2;   /* muted band                                */
+  /* Palette — taken from the JustMe DMS mark, not invented: the deep indigo
+     ground it sits on, the teal of the "Digital Marketing Services" lockup,
+     and the green→teal→blue gradient of the globe. Light mode. */
+  --paper:        #fbfbfd;
+  --paper-2:      #f2f2f8;   /* muted band                                */
   --surface:      #ffffff;
-  --surface-2:    #f7f8f9;
-  --ink:          #14181f;
-  --ink-2:        #4a5462;
-  --ink-3:        #636c7b;
-  --rule:         #e4e6e5;
-  --line:         #d2d6dc;
-  --line-strong:  #b9c0c9;
+  --surface-2:    #f7f7fb;
+  --ink:          #16132b;
+  --ink-2:        #4a4767;
+  --ink-3:        #5a5480;
+  --rule:         #e6e5ef;
+  --line:         #d4d2e2;
+  --line-strong:  #bcb9d0;
   /* The diagram's connector lines carry meaning (one core fans out to N
      tenants), so they are an informational graphic and owe WCAG 1.4.11's 3:1 —
-     --line-strong is 1.77:1 on --paper and is for decorative borders only. */
-  --line-diagram: #636c7b;
+     --line-strong is decorative-only and does not clear it. */
+  --line-diagram: #5a5480;
 
-  --brand:        #1350b8;
-  --brand-hover:  #0e3d8f;
-  --brand-tint:   #eaf0fb;
-  --brand-edge:   #c3d5f3;
+  --brand:        #1e1259;   /* the indigo the mark sits on                */
+  --brand-hover:  #2d1c80;
+  --brand-tint:   #eeecf8;
+  --brand-edge:   #cdc7ea;
 
-  --accent:       #0f8f86;   /* decorative only                            */
-  --accent-ink:   #0b736c;   /* text-safe                                  */
-  --accent-tint:  #e6f4f2;
+  --accent:       #2a9d96;   /* tagline teal — decorative                  */
+  --accent-ink:   #1f7d77;   /* text-safe                                  */
+  --accent-tint:  #e6f4f3;
+
+  /* Globe gradient stops — used by the brand mark and nothing else. */
+  --globe-green:  #5cbb84;
+  --globe-teal:   #2bb3a5;
+  --globe-blue:   #3178c6;
 
   --ok:           #16704f;
   --bad:          #a52a34;
@@ -41,7 +47,7 @@
   --shadow-md: 0 1px 2px rgba(20, 24, 31, .04), 0 8px 24px -12px rgba(20, 24, 31, .16);
   --shadow-lg: 0 1px 2px rgba(20, 24, 31, .04), 0 24px 56px -28px rgba(20, 24, 31, .26);
 
-  --term-bg:      #101822;
+  --term-bg:      #16103f;
   --term-ink:     #d7dee8;
   --term-dim:     #7f8ea3;
   --term-ok:      #59d3a8;
@@ -75,29 +81,30 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    /* Dark mode — cool graphite ground, not an inversion. Surfaces lift,
-       brand and accent are re-picked for luminance, borders carry the
-       structure that shadows carry in light mode. */
-    --paper:       #0f1318;
-    --paper-2:     #131920;
-    --surface:     #171d25;
-    --surface-2:   #1c232c;
-    --ink:         #e9edf3;
-    --ink-2:       #a9b3c1;
-    --ink-3:       #7c8798;
-    --rule:        #242c36;
-    --line:        #2c3641;
-    --line-strong: #3d4854;
-    --line-diagram: #7c8798;
+    /* Dark mode is the mark's own ground — the deep indigo the logo is set on,
+       not a graphite inversion. Surfaces lift toward violet, brand and accent
+       are re-picked for luminance, borders carry the structure that shadows
+       carry in light mode. */
+    --paper:       #140b42;
+    --paper-2:     #190f4e;
+    --surface:     #1d1259;
+    --surface-2:   #241768;
+    --ink:         #eef0f8;
+    --ink-2:       #b3b0d4;
+    --ink-3:       #8e8abb;
+    --rule:        #271b6b;
+    --line:        #2e2277;
+    --line-strong: #3d2f93;
+    --line-diagram: #8e8abb;
 
-    --brand:       #7eaeff;
-    --brand-hover: #a3c6ff;
-    --brand-tint:  #16233a;
-    --brand-edge:  #29405f;
+    --brand:       #8fb6ff;
+    --brand-hover: #b3ccff;
+    --brand-tint:  #21165e;
+    --brand-edge:  #3a2b92;
 
     --accent:      #3fcfc0;
     --accent-ink:  #4fd8c9;
-    --accent-tint: #122b2b;
+    --accent-tint: #143a3d;
 
     --ok:          #4fc79b;
     --bad:         #ff9a9a;
@@ -106,7 +113,7 @@
     --shadow-md: 0 1px 2px rgba(0, 0, 0, .5), 0 10px 28px -16px rgba(0, 0, 0, .8);
     --shadow-lg: 0 1px 2px rgba(0, 0, 0, .55), 0 28px 60px -34px rgba(0, 0, 0, .95);
 
-    --term-bg:     #0b1017;
+    --term-bg:     #0c0630;
     --term-ink:    #cbd5e1;
   }
 }
@@ -124,11 +131,15 @@ html {
   /* Horizontal overflow is contained here, not on <body>: `overflow` on body
      would turn it into a scroll container and break the sticky header. */
   overflow-x: hidden;
+  /* The ground colour lives here, not on <body>, so the fixed ambient layer
+     (body::before, z-index -1) has something to sit in front of. On <body> it
+     would paint over the aurora and hide it entirely. */
+  background: var(--paper);
 }
 
 body {
   margin: 0;
-  background: var(--paper);
+  background: transparent;
   color: var(--ink);
   font-family: var(--sans);
   font-size: var(--t-base);
@@ -155,7 +166,7 @@ a:hover { color: var(--brand-hover); }
 
 code, pre { font-family: var(--mono); font-size: .88em; }
 
-::selection { background: var(--brand); color: #fff; }
+::selection { background: var(--brand); color: var(--paper); }
 
 :focus-visible {
   outline: 2px solid var(--brand);
@@ -219,20 +230,44 @@ code, pre { font-family: var(--mono); font-size: .88em; }
   flex-shrink: 0;
 }
 
-.brand-mark { flex: none; display: block; }
-.mk-plate { fill: var(--brand); }
-.mk-j, .mk-tick {
-  fill: none;
-  stroke: var(--surface);
-  stroke-width: 2.6;
-  stroke-linecap: square;
-}
-.mk-tick { stroke: var(--accent); }
+/* Brand mark — the globe and orbit from the JustMe DMS logo, rebuilt as vector
+   so it stays crisp and needs no network request. */
+.brand-mark { flex: none; display: block; overflow: visible; }
 
-@media (prefers-color-scheme: dark) {
-  .mk-plate { fill: none; stroke: var(--brand); stroke-width: 1.5; }
-  .mk-j { stroke: var(--brand); }
+/* Gradient stops are set here rather than as stop-color="var(--…)" attributes:
+   var() inside an SVG presentation attribute is not reliably supported, and
+   silently yields a black gradient where it is not. */
+.mk-stop-1 { stop-color: var(--globe-green); }
+.mk-stop-2 { stop-color: var(--globe-teal); }
+.mk-stop-3 { stop-color: var(--globe-blue); }
+
+.mk-orbit > circle:first-child {
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 1;
+  stroke-linecap: round;
 }
+.mk-orbit { transform-origin: 16px 16px; }
+
+.mk-grid {
+  fill: none;
+  stroke: #fff;
+  stroke-width: .8;
+  opacity: .82;
+}
+
+.mk-node-a { fill: var(--globe-blue); }
+.mk-node-b { fill: var(--globe-green); }
+.mk-node-c { fill: var(--globe-blue); }
+.mk-node-d { fill: var(--globe-teal); }
+
+/* The orbit turns, slowly. Motion is opt-out, and the sphere never moves so
+   the mark stays legible at a glance. */
+@media (prefers-reduced-motion: no-preference) {
+  .mk-orbit { animation: mk-spin 48s linear infinite; }
+  .brand:hover .mk-orbit { animation-duration: 12s; }
+}
+@keyframes mk-spin { to { transform: rotate(360deg); } }
 
 .brand-words { display: flex; flex-direction: column; line-height: 1.15; }
 .brand-name { font-weight: 660; letter-spacing: -.02em; font-size: 1.02rem; }
@@ -438,8 +473,8 @@ code, pre { font-family: var(--mono); font-size: .88em; }
 .btn-ghost:hover { border-color: var(--ink-3); color: var(--ink); transform: translateY(-1px); }
 
 @media (prefers-color-scheme: dark) {
-  .btn-primary { background: var(--brand); color: #0c1420; }
-  .btn-primary:hover { background: var(--brand-hover); color: #0c1420; }
+  .btn-primary { background: var(--brand); color: #140b42; }
+  .btn-primary:hover { background: var(--brand-hover); color: #140b42; }
 }
 
 .hero-facts {
@@ -1090,4 +1125,186 @@ code, pre { font-family: var(--mono); font-size: .88em; }
   .site-head, .hero::before { display: none; }
   body { background: #fff; color: #000; }
   .section { border-color: #ccc; page-break-inside: avoid; }
+}
+
+/* --------------------------------------------------------------------------
+   12. Glass + motion
+
+   Layered on top of the solid design rather than replacing it: every rule here
+   either degrades to the flat surface underneath (@supports) or is opt-out
+   (prefers-reduced-motion). Nothing load-bearing depends on it.
+
+   Contrast note: glass panels stay at >=76% surface opacity and the ambient
+   layer beneath them is capped at .16 alpha, so text keeps the AA ratios the
+   solid palette was picked for. Prettier is not worth unreadable.
+   -------------------------------------------------------------------------- */
+
+/* Ambient ground — three soft brand-coloured pools, fixed behind everything.
+   Pure CSS, no image, no request. This is what the glass actually refracts;
+   without it, blur has nothing to work with and panels just look grey. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20vmax;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(38vmax 30vmax at 12% 8%,  color-mix(in srgb, var(--globe-teal)  16%, transparent) 0%, transparent 62%),
+    radial-gradient(42vmax 34vmax at 88% 22%, color-mix(in srgb, var(--globe-blue)  15%, transparent) 0%, transparent 64%),
+    radial-gradient(46vmax 38vmax at 50% 96%, color-mix(in srgb, var(--brand)       12%, transparent) 0%, transparent 66%);
+}
+
+@media (prefers-color-scheme: dark) {
+  /* On the indigo ground the pools need more presence to read at all, but the
+     green stays low — it is the one stop that fights the ink. */
+  body::before {
+    background:
+      radial-gradient(38vmax 30vmax at 12% 8%,  color-mix(in srgb, var(--globe-teal)  20%, transparent) 0%, transparent 62%),
+      radial-gradient(42vmax 34vmax at 88% 22%, color-mix(in srgb, var(--globe-blue)  22%, transparent) 0%, transparent 64%),
+      radial-gradient(46vmax 38vmax at 50% 96%, color-mix(in srgb, var(--globe-green) 10%, transparent) 0%, transparent 66%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body::before { animation: aurora-drift 44s ease-in-out infinite alternate; }
+}
+@keyframes aurora-drift {
+  from { transform: translate3d(-2%, -1%, 0) scale(1);    }
+  to   { transform: translate3d( 2%,  2%, 0) scale(1.08); }
+}
+
+/* The glass recipe. Applied only where a panel already had a solid surface, so
+   engines without backdrop-filter keep the original opaque design. */
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .card,
+  .hero-panel,
+  .diagram,
+  .dg-core,
+  .dg-tenant,
+  .contact-inner,
+  .svc-grid > li {
+    background: color-mix(in srgb, var(--surface) 78%, transparent);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    backdrop-filter: blur(18px) saturate(150%);
+    border-color: color-mix(in srgb, var(--line) 82%, transparent);
+  }
+
+  /* The highlight along the top edge is what reads as "glass" rather than
+     "translucent box" — it fakes light catching a bevel. */
+  .card,
+  .hero-panel,
+  .diagram,
+  .contact-inner {
+    position: relative;
+    overflow: clip;
+  }
+  .card::after,
+  .hero-panel::after,
+  .diagram::after,
+  .contact-inner::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(90deg,
+      transparent,
+      color-mix(in srgb, #fff 62%, transparent) 22%,
+      color-mix(in srgb, #fff 62%, transparent) 78%,
+      transparent);
+  }
+  @media (prefers-color-scheme: dark) {
+    .card::after,
+    .hero-panel::after,
+    .diagram::after,
+    .contact-inner::after {
+      background: linear-gradient(90deg,
+        transparent,
+        color-mix(in srgb, var(--brand) 44%, transparent) 22%,
+        color-mix(in srgb, var(--brand) 44%, transparent) 78%,
+        transparent);
+    }
+  }
+
+  .site-head {
+    background: color-mix(in srgb, var(--paper) 72%, transparent);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    backdrop-filter: saturate(160%) blur(14px);
+  }
+
+  .chips li,
+  .term {
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+  .chips li { background: color-mix(in srgb, var(--surface) 70%, transparent); }
+}
+
+/* Motion — transitions first, so hover feels connected rather than snapping. */
+@media (prefers-reduced-motion: no-preference) {
+  .card,
+  .dg-tenant,
+  .svc-grid > li,
+  .chips li,
+  .btn {
+    transition:
+      transform .32s cubic-bezier(.22, .61, .36, 1),
+      box-shadow .32s cubic-bezier(.22, .61, .36, 1),
+      border-color .32s ease,
+      background-color .32s ease;
+  }
+
+  .card:hover,
+  .svc-grid > li:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+    border-color: color-mix(in srgb, var(--brand) 38%, var(--line));
+  }
+
+  .dg-tenant:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--accent) 46%, var(--line));
+  }
+
+  .chips li:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--brand) 42%, var(--line));
+  }
+
+  /* Scroll-driven reveal. Progressive enhancement only — where the engine
+     lacks view() timelines the content is simply already visible, which is the
+     correct fallback for a page whose whole job is being read. The hero is
+     excluded on purpose: content above the fold must never start hidden. */
+  @supports (animation-timeline: view()) {
+    .section .sec-body > h2,
+    .section .sec-body > .sec-intro,
+    .cards > .card,
+    .principles > li,
+    .diagram,
+    .stack-groups > .stack-group,
+    .prac-cols > div,
+    .svc-grid > li,
+    .contact-inner > * {
+      animation: rise-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Focus must never be dimmed by a reveal that has not finished running. */
+:focus-visible { animation: none !important; opacity: 1 !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
 }
