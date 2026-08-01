@@ -1116,13 +1116,11 @@ body::before {
     radial-gradient(46vmax 38vmax at 50% 96%, color-mix(in srgb, var(--globe-green) 10%, transparent) 0%, transparent 66%);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  body::before { animation: aurora-drift 44s ease-in-out infinite alternate; }
-}
-@keyframes aurora-drift {
-  from { transform: translate3d(-2%, -1%, 0) scale(1);    }
-  to   { transform: translate3d( 2%,  2%, 0) scale(1.08); }
-}
+/* A time-based drift used to live here. It was replaced by the scroll-linked
+   parallax in section 13 — both animate `transform` on the same element, so
+   they cannot compose: the later declaration simply wins and the other becomes
+   a dead rule. Parallax was kept because it responds to the reader. Engines
+   without scroll() timelines get a static ambient layer, which is fine. */
 
 /* The glass recipe.
    ONLY for elements that were already padded, bordered panels. Applying a fill
@@ -1219,10 +1217,22 @@ body::before {
     border-color: color-mix(in srgb, var(--brand) 42%, var(--line));
   }
 
-  /* Scroll-driven reveal. Progressive enhancement only — where the engine
-     lacks view() timelines the content is simply already visible, which is the
-     correct fallback for a page whose whole job is being read. The hero is
-     excluded on purpose: content above the fold must never start hidden. */
+  /* Scroll-driven reveal — in AND out. Progressive enhancement only: where the
+     engine lacks view() timelines the content is simply already visible, which
+     is the correct fallback for a page whose job is being read. The hero is
+     excluded on purpose — above-the-fold content must never start hidden.
+
+     Two animations, two ranges, because a single `cover` range cannot express
+     this. `cover` runs from first-pixel-in to last-pixel-out, so on a short
+     element the midpoint still has it fully on screen — fading there would dim
+     content the reader is looking at. `entry` and `exit` are the ranges that
+     actually mean "arriving" and "leaving".
+
+     Fill modes differ on purpose: `both` on the entry animation so the element
+     is held hidden before it arrives, but `forwards` on the exit one. With
+     `both` the exit animation would back-fill its from-state (opacity 1) over
+     the whole page and, being later in the list, would clobber the entry
+     animation's fade — everything would simply appear. */
   @supports (animation-timeline: view()) {
     .section .sec-body > h2,
     .section .sec-body > .sec-intro,
@@ -1233,16 +1243,78 @@ body::before {
     .prac-cols > div,
     .svc-grid > li,
     .contact-inner > * {
-      animation: rise-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 90%;
+      animation: rise-in cubic-bezier(.16, .84, .34, 1) both,
+                 sink-out cubic-bezier(.5, 0, .75, 0) forwards;
+      animation-timeline: view(), view();
+      animation-range: entry 8% entry 78%, exit 25% exit 95%;
+    }
+
+    /* Stagger: each card starts a little later in its own entry range, so the
+       row assembles instead of snapping in as one block. */
+    .cards > .card:nth-child(2),
+    .principles > li:nth-child(even),
+    .stack-groups > .stack-group:nth-child(2),
+    .svc-grid > li:nth-child(even) {
+      animation-range: entry 20% entry 92%, exit 25% exit 95%;
+    }
+    .stack-groups > .stack-group:nth-child(3) {
+      animation-range: entry 30% entry 100%, exit 25% exit 95%;
+    }
+    .stack-groups > .stack-group:nth-child(4) {
+      animation-range: entry 40% entry 100%, exit 25% exit 95%;
     }
   }
 }
 
 @keyframes rise-in {
-  from { opacity: 0; transform: translateY(20px); }
+  from { opacity: 0; transform: translate3d(0, 56px, 0) scale(.965); }
   to   { opacity: 1; transform: none; }
+}
+@keyframes sink-out {
+  from { opacity: 1; transform: none; }
+  to   { opacity: 0; transform: translate3d(0, -40px, 0) scale(.975); }
+}
+
+/* --------------------------------------------------------------------------
+   13. Scroll-linked chrome
+
+   These read off the page's own scroll position rather than an element's
+   visibility, so they use scroll() rather than view(). All of it is decorative
+   and all of it is behind the same two gates.
+   -------------------------------------------------------------------------- */
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Reading-progress hairline across the top of the sticky header. */
+    .site-head::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      height: 2px;
+      width: 100%;
+      transform-origin: 0 50%;
+      background: linear-gradient(90deg, var(--globe-teal), var(--brand), var(--globe-green));
+      animation: progress-scale linear both;
+      animation-timeline: scroll(root block);
+    }
+
+    /* The ambient pools drift against the scroll — a slow counter-movement is
+       what stops a fixed background reading as a flat backdrop. */
+    body::before {
+      animation: aurora-parallax linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+@keyframes progress-scale {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+@keyframes aurora-parallax {
+  from { transform: translate3d(0, -3%, 0) scale(1.04); }
+  to   { transform: translate3d(0, 6%, 0) scale(1.12); }
 }
 
 /* Focus must never be dimmed by a reveal that has not finished running. */
