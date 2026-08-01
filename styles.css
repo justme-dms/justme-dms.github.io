@@ -20,6 +20,10 @@
   --rule:         #e4e6e5;
   --line:         #d2d6dc;
   --line-strong:  #b9c0c9;
+  /* The diagram's connector lines carry meaning (one core fans out to N
+     tenants), so they are an informational graphic and owe WCAG 1.4.11's 3:1 —
+     --line-strong is 1.77:1 on --paper and is for decorative borders only. */
+  --line-diagram: #636c7b;
 
   --brand:        #1350b8;
   --brand-hover:  #0e3d8f;
@@ -84,6 +88,7 @@
     --rule:        #242c36;
     --line:        #2c3641;
     --line-strong: #3d4854;
+    --line-diagram: #7c8798;
 
     --brand:       #7eaeff;
     --brand-hover: #a3c6ff;
@@ -261,8 +266,17 @@ code, pre { font-family: var(--mono); font-size: .88em; }
 }
 .nav-cta:hover { border-color: var(--brand); color: var(--brand) !important; }
 
+/* Narrow viewports: wrap the nav rather than deleting it. Hiding five of six
+   links leaves the "Primary" landmark advertising a single item, which is worse
+   for landmark navigation than no nav at all. */
 @media (max-width: 860px) {
-  .site-nav li:not(:last-child) { display: none; }
+  .head-inner { flex-wrap: wrap; gap: .5rem 1rem; padding-block: .6rem; }
+  .site-nav { width: 100%; }
+  .site-nav ul {
+    flex-wrap: wrap;
+    gap: .4rem .95rem;
+  }
+  .site-nav a { font-size: var(--t-xs); }
   .brand-sub { display: none; }
 }
 
@@ -654,7 +668,6 @@ code, pre { font-family: var(--mono); font-size: .88em; }
   border-radius: var(--radius);
   min-width: 0;
 }
-@media (prefers-color-scheme: dark) { .diagram { background: var(--paper); } }
 
 .dg-core {
   border: 1px solid var(--brand-edge);
@@ -707,7 +720,7 @@ code, pre { font-family: var(--mono); font-size: .88em; }
   left: 16.667%;
   right: 16.667%;
   top: 50%;
-  border-top: 1px solid var(--line-strong);
+  border-top: 1px solid var(--line-diagram);
 }
 .dg-rail::after {       /* stem from the core */
   content: "";
@@ -715,7 +728,7 @@ code, pre { font-family: var(--mono); font-size: .88em; }
   left: calc(50% - .5px);
   top: 0;
   height: 50%;
-  border-left: 1px solid var(--line-strong);
+  border-left: 1px solid var(--line-diagram);
 }
 .dg-drop { position: relative; }
 .dg-drop::after {
@@ -724,7 +737,7 @@ code, pre { font-family: var(--mono); font-size: .88em; }
   left: calc(50% - .5px);
   top: 50%;
   height: 50%;
-  border-left: 1px solid var(--line-strong);
+  border-left: 1px solid var(--line-diagram);
 }
 
 .dg-tenants {
@@ -844,6 +857,12 @@ code, pre { font-family: var(--mono); font-size: .88em; }
 }
 
 .chips { margin-top: .9rem; display: flex; flex-wrap: wrap; gap: .4rem; }
+.chip-note {
+  color: var(--ink-3);
+  font-style: italic;
+  letter-spacing: 0;
+}
+
 .chips li {
   font-family: var(--mono);
   font-size: var(--t-xs);

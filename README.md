@@ -36,7 +36,7 @@ renders identically offline, and has no supply chain to compromise.
 This repository is public. It must never contain:
 
 - Client or tenant names
-- Supabase project references, Render service IDs, or any cloud resource ID
+- Cloud project, service, or resource identifiers of any kind
 - Internal or production hostnames
 - Staff names
 - Third-party integration vendor names
@@ -44,8 +44,8 @@ This repository is public. It must never contain:
 
 Tenants are described abstractly. The example tenants in the architecture
 diagram (`acme`, `bravo`, `cirrus`) are placeholders and the figure caption says
-so. `tools/verify-org-config.sh` in the `workspace` repository greps the live
-published content for these categories — run it after any change here.
+so. An automated check in our internal tooling greps the published content for
+these categories — run it after any change here.
 
 ## Deploying
 

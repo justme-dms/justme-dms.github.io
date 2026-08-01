@@ -1,12 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JustMe Digital Marketing Services — Engineering</title>
 <meta name="description" content="JustMe Digital Marketing Services is a digital marketing agency with an in-house software arm building multi-tenant ERP and CRM platforms on a shared core with schema-per-tenant isolation.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#1350b8">
+<meta name="theme-color" content="#1350b8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1318" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231350B8'/%3E%3Cpath d='M18 8v11a5 5 0 0 1-5 5h-2' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='square'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -41,7 +42,7 @@
   </div>
 </header>
 
-<main id="main">
+<main id="main" tabindex="-1">
 
   <!-- ────────────────────────── HERO ────────────────────────── -->
   <section class="hero" id="top" aria-labelledby="hero-h">
@@ -56,7 +57,7 @@
         </p>
         <p class="lead-sub">
           The same discipline we bring to a campaign, we bring to a database schema:
-          clear boundaries, measurable outcomes, and nothing left to chance at run time.
+          clear boundaries, measurable outcomes, and nothing left to chance at runtime.
         </p>
 
         <div class="hero-actions">
@@ -83,15 +84,15 @@
       <aside class="hero-panel" aria-labelledby="guard-h">
         <h2 class="panel-h" id="guard-h">Boot-time environment guard</h2>
         <p class="panel-note">A process that cannot prove which tenant it is does not start.</p>
-        <pre class="term" aria-label="Example startup log showing an environment guard passing and then refusing to start"><code><span class="t-dim">$</span> <span class="t-cmd">npm start</span>
+        <pre class="term" tabindex="0" role="group" aria-label="Example startup log showing an environment guard passing and then refusing to start"><code><span class="t-dim">$</span> <span class="t-cmd">npm start</span>
 <span class="t-key">envGuard</span>  TENANT=acme  PG_SCHEMA=acme_erp   <span class="t-ok">match</span>
 <span class="t-key">envGuard</span>  build target acme             <span class="t-ok">match</span>
 <span class="t-dim">…</span>
 <span class="t-key">envGuard</span>  TENANT=acme  PG_SCHEMA=bravo_erp  <span class="t-bad">mismatch</span>
           <span class="t-bad">refusing to start &mdash; exit 1</span></code></pre>
-        <ul class="panel-list">
+        <ul class="panel-list" role="list">
           <li>Tenant declaration must match the database schema.</li>
-          <li>A development process may never point at production data.</li>
+          <li>The declared environment must match the database it was handed.</li>
           <li>Failure is loud at startup, not silent at write time.</li>
         </ul>
       </aside>
@@ -108,8 +109,7 @@
       <div class="sec-body">
         <h2 id="platforms-h">Two products, one core</h2>
         <p class="sec-intro">
-          Both platforms are multi-tenant by construction and deployed per tenant. Every
-          capability below is in production use.
+          Both platforms are multi-tenant by construction and deployed per tenant.
         </p>
 
         <div class="cards">
@@ -121,15 +121,15 @@
               Production, HR and IT &mdash; one operational surface instead of five
               disconnected tools.
             </p>
-            <ul class="feat">
+            <ul class="feat" role="list">
               <li><strong>Live telephony monitoring</strong> with call-detail-record analytics</li>
               <li><strong>AI-assisted transcription</strong> and automated quality scoring</li>
               <li><strong>Production Kanban</strong> with drag-and-drop stage movement</li>
-              <li><strong>Vendor service catalog</strong> with multi-currency handling</li>
+              <li><strong>Vendor service catalogue</strong> with multi-currency handling</li>
               <li><strong>Incentive tracking</strong> tied to verified performance data</li>
               <li><strong>Employee directory &amp; attendance</strong> with approval workflows</li>
               <li><strong>Role-based administration</strong> across every module</li>
-              <li><strong>System-wide activity log</strong> for after-the-fact accountability</li>
+              <li><strong>Audit trail</strong> across core entities, for after-the-fact accountability</li>
             </ul>
           </article>
 
@@ -140,12 +140,12 @@
               Lead lifecycle management from raw import to closed deal, with the rep-level
               data boundaries a commissioned sales floor actually requires.
             </p>
-            <ul class="feat">
+            <ul class="feat" role="list">
               <li><strong>CSV import</strong> with duplicate detection at ingest</li>
               <li><strong>Verification &amp; enrichment</strong> before a lead reaches the floor</li>
               <li><strong>Assignment</strong> of qualified leads to sales representatives</li>
               <li><strong>Dual pipeline tracks</strong> for production and sales</li>
-              <li><strong>Strict per-rep isolation</strong> &mdash; a rep sees only their own book</li>
+              <li><strong>Per-rep data scoping</strong> enforced server-side, not in the UI</li>
               <li><strong>Pipeline analytics</strong> and reporting across the funnel</li>
             </ul>
           </article>
@@ -169,7 +169,7 @@
           about who is running it, and isolation is enforced by structure.
         </p>
 
-        <ol class="principles">
+        <ol class="principles" role="list">
           <li>
             <h3>One shared core, deployed per tenant</h3>
             <p>
@@ -217,7 +217,7 @@
           <div class="dg-core">
             <p class="dg-eyebrow">Shared core</p>
             <p class="dg-core-title">One codebase &mdash; tenant-agnostic</p>
-            <ul class="dg-chips">
+            <ul class="dg-chips" role="list">
               <li>API</li><li>Domain logic</li><li>UI components</li><li>Migrations</li>
             </ul>
           </div>
@@ -286,16 +286,16 @@
         </p>
 
         <div class="stack-groups">
-          <section class="stack-group" aria-labelledby="sg-runtime">
+          <section class="stack-group">
             <h3 id="sg-runtime">Runtime &amp; API</h3>
-            <ul class="chips">
+            <ul class="chips" role="list">
               <li>Node.js 20</li>
               <li>Express 5</li>
             </ul>
           </section>
-          <section class="stack-group" aria-labelledby="sg-frontend">
+          <section class="stack-group">
             <h3 id="sg-frontend">Frontend</h3>
-            <ul class="chips">
+            <ul class="chips" role="list">
               <li>React 19</li>
               <li>Vite 7</li>
               <li>Tailwind CSS v4</li>
@@ -304,17 +304,17 @@
               <li>Recharts</li>
             </ul>
           </section>
-          <section class="stack-group" aria-labelledby="sg-data">
+          <section class="stack-group">
             <h3 id="sg-data">Data</h3>
-            <ul class="chips">
+            <ul class="chips" role="list">
               <li>PostgreSQL 17</li>
             </ul>
           </section>
-          <section class="stack-group" aria-labelledby="sg-quality">
+          <section class="stack-group">
             <h3 id="sg-quality">Quality &amp; delivery</h3>
-            <ul class="chips">
+            <ul class="chips" role="list">
               <li>Vitest</li>
-              <li>Playwright</li>
+              <li>Playwright <span class="chip-note">on demand</span></li>
               <li>GitHub Actions</li>
             </ul>
           </section>
@@ -333,32 +333,31 @@
       <div class="sec-body">
         <h2 id="prac-h">How the work is kept honest</h2>
         <p class="sec-intro">
-          Process only counts if it runs whether or not anyone remembers it. These gates
-          are automated.
+          Process only counts if it runs whether or not anyone remembers it. These checks
+          run automatically on every push and pull request.
         </p>
 
         <div class="prac-cols">
-          <section aria-labelledby="prac-ci">
+          <div>
             <h3 id="prac-ci">Continuous integration</h3>
-            <p class="prac-note">Runs on every push.</p>
-            <ol class="steps">
+            <p class="prac-note">On push and pull request. Documentation-only changes are skipped by path filter.</p>
+            <ol class="steps" role="list">
               <li><span>Secret scanning</span><em>credentials caught before they reach a remote</em></li>
-              <li><span>Dependency audit</span><em>advisories surfaced, with waivers recorded by ID</em></li>
-              <li><span>Lint</span><em>zero-warning policy</em></li>
-              <li><span>Tests</span><em>unit and end-to-end suites</em></li>
+              <li><span>Dependency audit</span><em>advisories surfaced, accepted risk recorded by ID</em></li>
+              <li><span>Tests</span><em>unit and integration suites</em></li>
               <li><span>Build</span><em>the production bundle is built on every run</em></li>
             </ol>
-            <ul class="plain">
+            <ul class="plain" role="list">
               <li>Tests are colocated with the source they cover, so a moved file moves its tests.</li>
               <li>A maintained changelog is the source of truth for what actually shipped.</li>
-              <li>Dependency alerts are monitored continuously, not only at release time.</li>
+              <li>End-to-end suites are run on demand against a dedicated environment, never against production.</li>
             </ul>
-          </section>
+          </div>
 
-          <section aria-labelledby="prac-sec">
+          <div>
             <h3 id="prac-sec">Security controls</h3>
             <p class="prac-note">Defaults that assume a hostile internet.</p>
-            <ul class="ticks">
+            <ul class="ticks" role="list">
               <li>Session-based authentication with bcrypt hashing at 12 rounds</li>
               <li>Login rate limiting on credential endpoints</li>
               <li>Account lockout after repeated failures</li>
@@ -367,7 +366,7 @@
               <li>CORS restricted to an explicit allowlist</li>
               <li>Role-based access control enforced server-side</li>
             </ul>
-          </section>
+          </div>
         </div>
       </div>
     </div>
@@ -386,7 +385,7 @@
           The engineering exists because the agency needed it. The agency work stands on
           its own.
         </p>
-        <ul class="svc-grid">
+        <ul class="svc-grid" role="list">
           <li><h3>Social media marketing</h3><p>Channel strategy, publishing and community management.</p></li>
           <li><h3>Search engine optimisation</h3><p>Technical, on-page and authority work measured on traffic that converts.</p></li>
           <li><h3>Content marketing</h3><p>Editorial planning and production built around a real audience.</p></li>
@@ -403,13 +402,13 @@
     <div class="wrap contact-inner">
       <div>
         <p class="eyebrow">Contact</p>
-        <h2 id="contact-h">Let&rsquo;s elevate your unique brand.</h2>
+        <h2 id="contact-h">Let&rsquo;s Elevate Your Unique Brand</h2>
         <p class="lead">
           Whether you need a campaign, a platform, or an honest opinion about the
           difference &mdash; start a conversation.
         </p>
       </div>
-      <ul class="contact-list">
+      <ul class="contact-list" role="list">
         <li>
           <span class="c-label">Web</span>
           <a class="c-value" href="https://justmedms.com">justmedms.com</a>
