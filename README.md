@@ -23,8 +23,12 @@ renders identically offline, and has no supply chain to compromise.
 1. **No external requests.** No CDNs, no web fonts, no remote images, no
    analytics, no scripts. Graphics are inline SVG or CSS; the favicon is a
    `data:` URI. The page must render perfectly with the network switched off.
-2. **Light and dark themes both designed**, via `prefers-color-scheme` — not one
-   inverted from the other.
+2. **The design commits to a single dark look** — the deep indigo the logo is
+   set on. It does not follow `prefers-color-scheme`, and that is deliberate:
+   CSS cannot distinguish "chose light on purpose" from "never touched the
+   setting", since both report light. A dark default expressed as a media query
+   would therefore show light to nearly everyone. If a light theme is ever
+   wanted back, it needs an explicit toggle, not a media query.
 3. **Accessible.** Semantic markup, correct heading order, visible focus, WCAG AA
    contrast in both themes, and `prefers-reduced-motion` respected.
 4. **Responsive** from 360px to 2560px with no horizontal scrolling on the body.

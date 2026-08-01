@@ -1,6 +1,6 @@
 /* ==========================================================================
    JustMe Digital Marketing Services — public engineering showcase
-   Zero external requests. System fonts only. Light + dark, both designed.
+   Zero external requests. System fonts only. Committed dark look — see :root.
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -8,47 +8,56 @@
    -------------------------------------------------------------------------- */
 
 :root {
-  /* Palette — taken from the JustMe DMS mark, not invented: the deep indigo
-     ground it sits on, the teal of the "Digital Marketing Services" lockup,
-     and the green→teal→blue gradient of the globe. Light mode. */
-  --paper:        #fbfbfd;
-  --paper-2:      #f2f2f8;   /* muted band                                */
-  --surface:      #ffffff;
-  --surface-2:    #f7f7fb;
-  --ink:          #16132b;
-  --ink-2:        #4a4767;
-  --ink-3:        #5a5480;
-  --rule:         #e6e5ef;
-  --line:         #d4d2e2;
-  --line-strong:  #bcb9d0;
+  /* This site commits to a single dark look. The palette is the JustMe DMS
+     mark's own: the deep indigo the logo is set on, the teal of the "Digital
+     Marketing Services" lockup, and the green→teal→blue globe gradient.
+
+     Why committed rather than following prefers-color-scheme: CSS cannot
+     distinguish "chose light deliberately" from "never touched the setting" —
+     both report light — so a dark default expressed as a media query would
+     still show light to almost everyone. The mark is designed for a dark
+     ground, so the page is built for one. */
+  color-scheme: dark;
+
+  --paper:        #140b42;
+  --paper-2:      #190f4e;   /* muted band                                */
+  --surface:      #1d1259;
+  --surface-2:    #241768;
+  --ink:          #eef0f8;
+  --ink-2:        #b3b0d4;
+  --ink-3:        #8e8abb;
+  --rule:         #271b6b;
+  --line:         #2e2277;
+  --line-strong:  #3d2f93;
   /* The diagram's connector lines carry meaning (one core fans out to N
      tenants), so they are an informational graphic and owe WCAG 1.4.11's 3:1 —
      --line-strong is decorative-only and does not clear it. */
-  --line-diagram: #5a5480;
+  --line-diagram: #8e8abb;
 
-  --brand:        #1e1259;   /* the indigo the mark sits on                */
-  --brand-hover:  #2d1c80;
-  --brand-tint:   #eeecf8;
-  --brand-edge:   #cdc7ea;
+  --brand:        #8fb6ff;   /* the globe blue, lifted to read on indigo   */
+  --brand-hover:  #b3ccff;
+  --brand-tint:   #21165e;
+  --brand-edge:   #3a2b92;
 
-  --accent:       #2a9d96;   /* tagline teal — decorative                  */
-  --accent-ink:   #1f7d77;   /* text-safe                                  */
-  --accent-tint:  #e6f4f3;
+  --accent:       #3fcfc0;   /* tagline teal, lifted — decorative          */
+  --accent-ink:   #4fd8c9;   /* text-safe                                  */
+  --accent-tint:  #143a3d;
 
-  /* Globe gradient stops — used by the brand mark and nothing else. */
+  /* Globe gradient stops — used by the brand mark and nothing else. These are
+     the mark's literal colours and are NOT lifted for the dark ground. */
   --globe-green:  #5cbb84;
   --globe-teal:   #2bb3a5;
   --globe-blue:   #3178c6;
 
-  --ok:           #16704f;
-  --bad:          #a52a34;
+  --ok:           #4fc79b;
+  --bad:          #ff9a9a;
 
-  --shadow-sm: 0 1px 2px rgba(20, 24, 31, .05);
-  --shadow-md: 0 1px 2px rgba(20, 24, 31, .04), 0 8px 24px -12px rgba(20, 24, 31, .16);
-  --shadow-lg: 0 1px 2px rgba(20, 24, 31, .04), 0 24px 56px -28px rgba(20, 24, 31, .26);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .5);
+  --shadow-md: 0 1px 2px rgba(0, 0, 0, .5), 0 10px 28px -16px rgba(0, 0, 0, .8);
+  --shadow-lg: 0 1px 2px rgba(0, 0, 0, .55), 0 28px 60px -34px rgba(0, 0, 0, .95);
 
-  --term-bg:      #16103f;
-  --term-ink:     #d7dee8;
+  --term-bg:      #0c0630;
+  --term-ink:     #cbd5e1;
   --term-dim:     #7f8ea3;
   --term-ok:      #59d3a8;
   --term-bad:     #ff8b8b;
@@ -77,45 +86,6 @@
   --wrap: 1320px;
   --radius: 12px;
   --radius-sm: 8px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    /* Dark mode is the mark's own ground — the deep indigo the logo is set on,
-       not a graphite inversion. Surfaces lift toward violet, brand and accent
-       are re-picked for luminance, borders carry the structure that shadows
-       carry in light mode. */
-    --paper:       #140b42;
-    --paper-2:     #190f4e;
-    --surface:     #1d1259;
-    --surface-2:   #241768;
-    --ink:         #eef0f8;
-    --ink-2:       #b3b0d4;
-    --ink-3:       #8e8abb;
-    --rule:        #271b6b;
-    --line:        #2e2277;
-    --line-strong: #3d2f93;
-    --line-diagram: #8e8abb;
-
-    --brand:       #8fb6ff;
-    --brand-hover: #b3ccff;
-    --brand-tint:  #21165e;
-    --brand-edge:  #3a2b92;
-
-    --accent:      #3fcfc0;
-    --accent-ink:  #4fd8c9;
-    --accent-tint: #143a3d;
-
-    --ok:          #4fc79b;
-    --bad:         #ff9a9a;
-
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, .5);
-    --shadow-md: 0 1px 2px rgba(0, 0, 0, .5), 0 10px 28px -16px rgba(0, 0, 0, .8);
-    --shadow-lg: 0 1px 2px rgba(0, 0, 0, .55), 0 28px 60px -34px rgba(0, 0, 0, .95);
-
-    --term-bg:     #0c0630;
-    --term-ink:    #cbd5e1;
-  }
 }
 
 /* --------------------------------------------------------------------------
@@ -181,13 +151,13 @@ code, pre { font-family: var(--mono); font-size: .88em; }
   z-index: 100;
   padding: .7rem 1.1rem;
   background: var(--brand);
-  color: #fff;
+  color: var(--paper);
   font-size: var(--t-sm);
   font-weight: 600;
   text-decoration: none;
   border-radius: 0 0 var(--radius-sm) 0;
 }
-.skip:focus { left: 0; color: #fff; }
+.skip:focus { left: 0; color: var(--paper); }
 
 .wrap {
   width: 100%;
@@ -331,9 +301,7 @@ code, pre { font-family: var(--mono); font-size: .88em; }
 .section-muted { background: var(--paper-2); }
 .section-feature { background: var(--surface); }
 
-@media (prefers-color-scheme: dark) {
-  .section-feature { background: var(--paper-2); }
-}
+.section-feature { background: var(--paper-2); }
 
 .sec-grid {
   display: grid;
@@ -461,21 +429,16 @@ code, pre { font-family: var(--mono); font-size: .88em; }
 }
 .btn-primary {
   background: var(--brand);
-  color: #fff;
+  color: var(--paper);
   box-shadow: var(--shadow-sm);
 }
-.btn-primary:hover { background: var(--brand-hover); color: #fff; transform: translateY(-1px); }
+.btn-primary:hover { background: var(--brand-hover); color: var(--paper); transform: translateY(-1px); }
 .btn-ghost {
   border-color: var(--line);
   color: var(--ink);
   background: transparent;
 }
 .btn-ghost:hover { border-color: var(--ink-3); color: var(--ink); transform: translateY(-1px); }
-
-@media (prefers-color-scheme: dark) {
-  .btn-primary { background: var(--brand); color: #140b42; }
-  .btn-primary:hover { background: var(--brand-hover); color: #140b42; }
-}
 
 .hero-facts {
   display: grid;
@@ -547,7 +510,7 @@ code, pre { font-family: var(--mono); font-size: .88em; }
   line-height: 1.75;
   border: 1px solid transparent;
 }
-@media (prefers-color-scheme: dark) { .term { border-color: var(--line); } }
+.term { border-color: var(--line); }
 
 .term code { font-size: inherit; white-space: pre; }
 .t-dim { color: var(--term-dim); }
@@ -1026,7 +989,7 @@ code, pre { font-family: var(--mono); font-size: .88em; }
    -------------------------------------------------------------------------- */
 
 .contact { background: var(--surface); }
-@media (prefers-color-scheme: dark) { .contact { background: var(--paper-2); } }
+.contact { background: var(--paper-2); }
 
 .contact-inner {
   display: grid;
@@ -1122,7 +1085,7 @@ code, pre { font-family: var(--mono); font-size: .88em; }
 }
 
 @media print {
-  .site-head, .hero::before { display: none; }
+  .site-head, .hero::before, body::before { display: none; }
   body { background: #fff; color: #000; }
   .section { border-color: #ccc; page-break-inside: avoid; }
 }
@@ -1148,21 +1111,12 @@ body::before {
   inset: -20vmax;
   z-index: -1;
   pointer-events: none;
+  /* Tuned for the indigo ground: the pools need presence to read at all, but
+     the green stays low — it is the one stop that fights the ink. */
   background:
-    radial-gradient(38vmax 30vmax at 12% 8%,  color-mix(in srgb, var(--globe-teal)  16%, transparent) 0%, transparent 62%),
-    radial-gradient(42vmax 34vmax at 88% 22%, color-mix(in srgb, var(--globe-blue)  15%, transparent) 0%, transparent 64%),
-    radial-gradient(46vmax 38vmax at 50% 96%, color-mix(in srgb, var(--brand)       12%, transparent) 0%, transparent 66%);
-}
-
-@media (prefers-color-scheme: dark) {
-  /* On the indigo ground the pools need more presence to read at all, but the
-     green stays low — it is the one stop that fights the ink. */
-  body::before {
-    background:
-      radial-gradient(38vmax 30vmax at 12% 8%,  color-mix(in srgb, var(--globe-teal)  20%, transparent) 0%, transparent 62%),
-      radial-gradient(42vmax 34vmax at 88% 22%, color-mix(in srgb, var(--globe-blue)  22%, transparent) 0%, transparent 64%),
-      radial-gradient(46vmax 38vmax at 50% 96%, color-mix(in srgb, var(--globe-green) 10%, transparent) 0%, transparent 66%);
-  }
+    radial-gradient(38vmax 30vmax at 12% 8%,  color-mix(in srgb, var(--globe-teal)  20%, transparent) 0%, transparent 62%),
+    radial-gradient(42vmax 34vmax at 88% 22%, color-mix(in srgb, var(--globe-blue)  22%, transparent) 0%, transparent 64%),
+    radial-gradient(46vmax 38vmax at 50% 96%, color-mix(in srgb, var(--globe-green) 10%, transparent) 0%, transparent 66%);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1209,21 +1163,9 @@ body::before {
     pointer-events: none;
     background: linear-gradient(90deg,
       transparent,
-      color-mix(in srgb, #fff 62%, transparent) 22%,
-      color-mix(in srgb, #fff 62%, transparent) 78%,
+      color-mix(in srgb, var(--brand) 44%, transparent) 22%,
+      color-mix(in srgb, var(--brand) 44%, transparent) 78%,
       transparent);
-  }
-  @media (prefers-color-scheme: dark) {
-    .card::after,
-    .hero-panel::after,
-    .diagram::after,
-    .contact-inner::after {
-      background: linear-gradient(90deg,
-        transparent,
-        color-mix(in srgb, var(--brand) 44%, transparent) 22%,
-        color-mix(in srgb, var(--brand) 44%, transparent) 78%,
-        transparent);
-    }
   }
 
   .site-head {
