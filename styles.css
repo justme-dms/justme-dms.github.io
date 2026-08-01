@@ -298,9 +298,7 @@ code, pre { font-family: var(--mono); font-size: .88em; }
 }
 
 .section { padding-block: var(--space-section); border-top: 1px solid var(--rule); }
-.section-muted { background: var(--paper-2); }
-.section-feature { background: var(--surface); }
-
+.section-muted   { background: var(--paper-2); }
 .section-feature { background: var(--paper-2); }
 
 .sec-grid {
@@ -988,7 +986,6 @@ code, pre { font-family: var(--mono); font-size: .88em; }
    12. Contact
    -------------------------------------------------------------------------- */
 
-.contact { background: var(--surface); }
 .contact { background: var(--paper-2); }
 
 .contact-inner {
@@ -1127,16 +1124,19 @@ body::before {
   to   { transform: translate3d( 2%,  2%, 0) scale(1.08); }
 }
 
-/* The glass recipe. Applied only where a panel already had a solid surface, so
-   engines without backdrop-filter keep the original opaque design. */
+/* The glass recipe.
+   ONLY for elements that were already padded, bordered panels. Applying a fill
+   to anything else exposes whatever the original design relied on being
+   transparent — `.svc-grid > li` is a ruled row with `padding: 1.4rem 0` and no
+   horizontal padding, and `.contact-inner` is a bare grid container, so filling
+   either put text hard against a rectangle edge. Both are excluded on purpose.
+   Check for horizontal padding before adding anything to this list. */
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
   .card,
   .hero-panel,
   .diagram,
   .dg-core,
-  .dg-tenant,
-  .contact-inner,
-  .svc-grid > li {
+  .dg-tenant {
     background: color-mix(in srgb, var(--surface) 78%, transparent);
     -webkit-backdrop-filter: blur(18px) saturate(150%);
     backdrop-filter: blur(18px) saturate(150%);
@@ -1147,15 +1147,13 @@ body::before {
      "translucent box" — it fakes light catching a bevel. */
   .card,
   .hero-panel,
-  .diagram,
-  .contact-inner {
+  .diagram {
     position: relative;
     overflow: clip;
   }
   .card::after,
   .hero-panel::after,
-  .diagram::after,
-  .contact-inner::after {
+  .diagram::after {
     content: "";
     position: absolute;
     inset: 0 0 auto;
@@ -1186,7 +1184,6 @@ body::before {
 @media (prefers-reduced-motion: no-preference) {
   .card,
   .dg-tenant,
-  .svc-grid > li,
   .chips li,
   .btn {
     transition:
@@ -1196,12 +1193,21 @@ body::before {
       background-color .32s ease;
   }
 
-  .card:hover,
-  .svc-grid > li:hover {
+  .card:hover {
     transform: translateY(-3px);
     box-shadow: var(--shadow-lg);
     border-color: color-mix(in srgb, var(--brand) 38%, var(--line));
   }
+
+  /* Services are ruled rows, not cards. Lifting one detaches it from its own
+     bottom rule and leaves a visible gap, so the feedback stays in place:
+     the heading warms and the rule beneath it brightens. */
+  .svc-grid > li {
+    transition: border-color .32s ease;
+  }
+  .svc-grid > li h3 { transition: color .32s ease; }
+  .svc-grid > li:hover { border-bottom-color: color-mix(in srgb, var(--accent) 55%, var(--rule)); }
+  .svc-grid > li:hover h3 { color: var(--accent-ink); }
 
   .dg-tenant:hover {
     transform: translateY(-2px);
