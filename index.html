@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JustMe Digital Marketing Services — Engineering</title>
+<meta name="description" content="JustMe Digital Marketing Services is a digital marketing agency with an in-house software arm building multi-tenant ERP and CRM platforms on a shared core with schema-per-tenant isolation.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1350b8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231350B8'/%3E%3Cpath d='M18 8v11a5 5 0 0 1-5 5h-2' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='square'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="#top" aria-label="JustMe Digital Marketing Services — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false">
+        <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="7.25" class="mk-plate"/>
+        <path d="M19 7.5v11.6a5.4 5.4 0 0 1-5.4 5.4H10.5" class="mk-j"/>
+        <path d="M7.5 12.5h5" class="mk-tick"/>
+      </svg>
+      <span class="brand-words">
+        <span class="brand-name">JustMe</span>
+        <span class="brand-sub">Digital Marketing Services</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="#platforms">Platforms</a></li>
+        <li><a href="#architecture">Architecture</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="#practices">Practices</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a class="nav-cta" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ────────────────────────── HERO ────────────────────────── -->
+  <section class="hero" id="top" aria-labelledby="hero-h">
+    <div class="wrap hero-grid">
+      <div class="hero-lede">
+        <p class="eyebrow">Digital marketing agency <span aria-hidden="true">·</span> in-house software engineering</p>
+        <h1 id="hero-h">Let&rsquo;s Elevate Your&nbsp;Unique Brand</h1>
+        <p class="lead">
+          We are a digital marketing agency that also builds its own software. Our in-house
+          engineering arm designs and operates multi-tenant business platforms &mdash; an ERP
+          and a CRM &mdash; running on one shared core, deployed separately for every tenant.
+        </p>
+        <p class="lead-sub">
+          The same discipline we bring to a campaign, we bring to a database schema:
+          clear boundaries, measurable outcomes, and nothing left to chance at run time.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#architecture">Read the architecture</a>
+          <a class="btn btn-ghost" href="#contact">Get in touch</a>
+        </div>
+
+        <dl class="hero-facts">
+          <div>
+            <dt>Platforms</dt>
+            <dd>2 <span>ERP &amp; CRM</span></dd>
+          </div>
+          <div>
+            <dt>Departments served</dt>
+            <dd>5 <span>Sales, Finance, Production, HR, IT</span></dd>
+          </div>
+          <div>
+            <dt>Isolation model</dt>
+            <dd>Schema <span>one PostgreSQL schema per tenant</span></dd>
+          </div>
+        </dl>
+      </div>
+
+      <aside class="hero-panel" aria-labelledby="guard-h">
+        <h2 class="panel-h" id="guard-h">Boot-time environment guard</h2>
+        <p class="panel-note">A process that cannot prove which tenant it is does not start.</p>
+        <pre class="term" aria-label="Example startup log showing an environment guard passing and then refusing to start"><code><span class="t-dim">$</span> <span class="t-cmd">npm start</span>
+<span class="t-key">envGuard</span>  TENANT=acme  PG_SCHEMA=acme_erp   <span class="t-ok">match</span>
+<span class="t-key">envGuard</span>  build target acme             <span class="t-ok">match</span>
+<span class="t-dim">…</span>
+<span class="t-key">envGuard</span>  TENANT=acme  PG_SCHEMA=bravo_erp  <span class="t-bad">mismatch</span>
+          <span class="t-bad">refusing to start &mdash; exit 1</span></code></pre>
+        <ul class="panel-list">
+          <li>Tenant declaration must match the database schema.</li>
+          <li>A development process may never point at production data.</li>
+          <li>Failure is loud at startup, not silent at write time.</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ────────────────────────── PLATFORMS ────────────────────────── -->
+  <section class="section" id="platforms" aria-labelledby="platforms-h">
+    <div class="wrap sec-grid">
+      <div class="sec-aside">
+        <p class="sec-index">01</p>
+        <p class="sec-kicker">Platforms</p>
+      </div>
+      <div class="sec-body">
+        <h2 id="platforms-h">Two products, one core</h2>
+        <p class="sec-intro">
+          Both platforms are multi-tenant by construction and deployed per tenant. Every
+          capability below is in production use.
+        </p>
+
+        <div class="cards">
+          <article class="card" aria-labelledby="erp-h">
+            <p class="card-tag">Platform</p>
+            <h3 id="erp-h">ERP</h3>
+            <p class="card-desc">
+              Multi-department enterprise resource planning spanning Sales, Finance,
+              Production, HR and IT &mdash; one operational surface instead of five
+              disconnected tools.
+            </p>
+            <ul class="feat">
+              <li><strong>Live telephony monitoring</strong> with call-detail-record analytics</li>
+              <li><strong>AI-assisted transcription</strong> and automated quality scoring</li>
+              <li><strong>Production Kanban</strong> with drag-and-drop stage movement</li>
+              <li><strong>Vendor service catalog</strong> with multi-currency handling</li>
+              <li><strong>Incentive tracking</strong> tied to verified performance data</li>
+              <li><strong>Employee directory &amp; attendance</strong> with approval workflows</li>
+              <li><strong>Role-based administration</strong> across every module</li>
+              <li><strong>System-wide activity log</strong> for after-the-fact accountability</li>
+            </ul>
+          </article>
+
+          <article class="card" aria-labelledby="crm-h">
+            <p class="card-tag">Platform</p>
+            <h3 id="crm-h">CRM</h3>
+            <p class="card-desc">
+              Lead lifecycle management from raw import to closed deal, with the rep-level
+              data boundaries a commissioned sales floor actually requires.
+            </p>
+            <ul class="feat">
+              <li><strong>CSV import</strong> with duplicate detection at ingest</li>
+              <li><strong>Verification &amp; enrichment</strong> before a lead reaches the floor</li>
+              <li><strong>Assignment</strong> of qualified leads to sales representatives</li>
+              <li><strong>Dual pipeline tracks</strong> for production and sales</li>
+              <li><strong>Strict per-rep isolation</strong> &mdash; a rep sees only their own book</li>
+              <li><strong>Pipeline analytics</strong> and reporting across the funnel</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ────────────────────────── ARCHITECTURE ────────────────────────── -->
+  <section class="section section-feature" id="architecture" aria-labelledby="arch-h">
+    <div class="wrap sec-grid">
+      <div class="sec-aside">
+        <p class="sec-index">02</p>
+        <p class="sec-kicker">Architecture</p>
+      </div>
+      <div class="sec-body">
+        <h2 id="arch-h">Tenancy is data, never code</h2>
+        <p class="sec-intro">
+          Most multi-tenant systems spread tenant identity through the codebase and then
+          defend it with query discipline. Ours does the opposite: the core has no opinion
+          about who is running it, and isolation is enforced by structure.
+        </p>
+
+        <ol class="principles">
+          <li>
+            <h3>One shared core, deployed per tenant</h3>
+            <p>
+              All application code lives in a single core. There is no tenant identifier
+              threaded through models, queries or handlers &mdash; and therefore no place
+              for one to be forgotten.
+            </p>
+          </li>
+          <li>
+            <h3>A tenant is a config file and an environment variable</h3>
+            <p>
+              Onboarding a tenant means adding a configuration document and pointing a
+              deployment at it. The core never branches on tenant identity; behaviour that
+              differs between tenants is expressed as data.
+            </p>
+          </li>
+          <li>
+            <h3>Schema-per-tenant PostgreSQL isolation</h3>
+            <p>
+              Every tenant owns a private schema. There are no shared tables, so
+              cross-tenant leakage is prevented structurally rather than by remembering a
+              filter clause.
+            </p>
+          </li>
+          <li>
+            <h3>Guards that refuse to boot</h3>
+            <p>
+              At startup a process verifies that its declared tenant matches its database
+              schema, and that a development environment is not aimed at production data.
+              A mismatch is a crash, not a warning &mdash; loud failure beats silent
+              corruption.
+            </p>
+          </li>
+          <li>
+            <h3>Frontends pinned at build time</h3>
+            <p>
+              Each tenant gets its own frontend build, locked to that tenant when the
+              bundle is produced. A shipped bundle cannot be re-aimed at another tenant by
+              configuration drift.
+            </p>
+          </li>
+        </ol>
+
+        <figure class="diagram">
+          <div class="dg-core">
+            <p class="dg-eyebrow">Shared core</p>
+            <p class="dg-core-title">One codebase &mdash; tenant-agnostic</p>
+            <ul class="dg-chips">
+              <li>API</li><li>Domain logic</li><li>UI components</li><li>Migrations</li>
+            </ul>
+          </div>
+
+          <div class="dg-rail" aria-hidden="true">
+            <span class="dg-drop"></span><span class="dg-drop"></span><span class="dg-drop"></span>
+          </div>
+
+          <div class="dg-tenants">
+            <div class="dg-tenant">
+              <p class="dg-name">tenant <span aria-hidden="true">·</span> <b>acme</b></p>
+              <dl class="dg-rows">
+                <div><dt>env</dt><dd><code>TENANT=acme</code></dd></div>
+                <div><dt>config</dt><dd><code>tenants/acme.json</code></dd></div>
+                <div><dt>build</dt><dd>pinned to acme</dd></div>
+                <div><dt>schema</dt><dd><code>acme_erp</code></dd></div>
+              </dl>
+            </div>
+            <div class="dg-tenant">
+              <p class="dg-name">tenant <span aria-hidden="true">·</span> <b>bravo</b></p>
+              <dl class="dg-rows">
+                <div><dt>env</dt><dd><code>TENANT=bravo</code></dd></div>
+                <div><dt>config</dt><dd><code>tenants/bravo.json</code></dd></div>
+                <div><dt>build</dt><dd>pinned to bravo</dd></div>
+                <div><dt>schema</dt><dd><code>bravo_erp</code></dd></div>
+              </dl>
+            </div>
+            <div class="dg-tenant">
+              <p class="dg-name">tenant <span aria-hidden="true">·</span> <b>cirrus</b></p>
+              <dl class="dg-rows">
+                <div><dt>env</dt><dd><code>TENANT=cirrus</code></dd></div>
+                <div><dt>config</dt><dd><code>tenants/cirrus.json</code></dd></div>
+                <div><dt>build</dt><dd>pinned to cirrus</dd></div>
+                <div><dt>schema</dt><dd><code>cirrus_erp</code></dd></div>
+              </dl>
+            </div>
+          </div>
+
+          <p class="dg-db">
+            <span class="dg-db-label">PostgreSQL</span>
+            One schema per tenant &mdash; no shared tables, no cross-tenant joins
+          </p>
+
+          <figcaption>
+            The core is written once. Each deployment is handed a tenant name, a
+            configuration document and a schema; the boot guard confirms all three agree
+            before the process accepts traffic. Tenant names shown are placeholders.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ────────────────────────── STACK ────────────────────────── -->
+  <section class="section" id="stack" aria-labelledby="stack-h">
+    <div class="wrap sec-grid">
+      <div class="sec-aside">
+        <p class="sec-index">03</p>
+        <p class="sec-kicker">Stack</p>
+      </div>
+      <div class="sec-body">
+        <h2 id="stack-h">What it runs on</h2>
+        <p class="sec-intro">
+          Deliberately unexotic. Current major versions, chosen so the boring parts stay
+          boring.
+        </p>
+
+        <div class="stack-groups">
+          <section class="stack-group" aria-labelledby="sg-runtime">
+            <h3 id="sg-runtime">Runtime &amp; API</h3>
+            <ul class="chips">
+              <li>Node.js 20</li>
+              <li>Express 5</li>
+            </ul>
+          </section>
+          <section class="stack-group" aria-labelledby="sg-frontend">
+            <h3 id="sg-frontend">Frontend</h3>
+            <ul class="chips">
+              <li>React 19</li>
+              <li>Vite 7</li>
+              <li>Tailwind CSS v4</li>
+              <li>shadcn/ui</li>
+              <li>React Router 7</li>
+              <li>Recharts</li>
+            </ul>
+          </section>
+          <section class="stack-group" aria-labelledby="sg-data">
+            <h3 id="sg-data">Data</h3>
+            <ul class="chips">
+              <li>PostgreSQL 17</li>
+            </ul>
+          </section>
+          <section class="stack-group" aria-labelledby="sg-quality">
+            <h3 id="sg-quality">Quality &amp; delivery</h3>
+            <ul class="chips">
+              <li>Vitest</li>
+              <li>Playwright</li>
+              <li>GitHub Actions</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ────────────────────────── PRACTICES ────────────────────────── -->
+  <section class="section" id="practices" aria-labelledby="prac-h">
+    <div class="wrap sec-grid">
+      <div class="sec-aside">
+        <p class="sec-index">04</p>
+        <p class="sec-kicker">Practices</p>
+      </div>
+      <div class="sec-body">
+        <h2 id="prac-h">How the work is kept honest</h2>
+        <p class="sec-intro">
+          Process only counts if it runs whether or not anyone remembers it. These gates
+          are automated.
+        </p>
+
+        <div class="prac-cols">
+          <section aria-labelledby="prac-ci">
+            <h3 id="prac-ci">Continuous integration</h3>
+            <p class="prac-note">Runs on every push.</p>
+            <ol class="steps">
+              <li><span>Secret scanning</span><em>credentials caught before they reach a remote</em></li>
+              <li><span>Dependency audit</span><em>advisories surfaced, with waivers recorded by ID</em></li>
+              <li><span>Lint</span><em>zero-warning policy</em></li>
+              <li><span>Tests</span><em>unit and end-to-end suites</em></li>
+              <li><span>Build</span><em>the production bundle is built on every run</em></li>
+            </ol>
+            <ul class="plain">
+              <li>Tests are colocated with the source they cover, so a moved file moves its tests.</li>
+              <li>A maintained changelog is the source of truth for what actually shipped.</li>
+              <li>Dependency alerts are monitored continuously, not only at release time.</li>
+            </ul>
+          </section>
+
+          <section aria-labelledby="prac-sec">
+            <h3 id="prac-sec">Security controls</h3>
+            <p class="prac-note">Defaults that assume a hostile internet.</p>
+            <ul class="ticks">
+              <li>Session-based authentication with bcrypt hashing at 12 rounds</li>
+              <li>Login rate limiting on credential endpoints</li>
+              <li>Account lockout after repeated failures</li>
+              <li>Forced password change on first login</li>
+              <li>Helmet-managed Content Security Policy</li>
+              <li>CORS restricted to an explicit allowlist</li>
+              <li>Role-based access control enforced server-side</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ────────────────────────── SERVICES ────────────────────────── -->
+  <section class="section section-muted" id="services" aria-labelledby="svc-h">
+    <div class="wrap sec-grid">
+      <div class="sec-aside">
+        <p class="sec-index">05</p>
+        <p class="sec-kicker">Agency</p>
+      </div>
+      <div class="sec-body">
+        <h2 id="svc-h">Marketing services</h2>
+        <p class="sec-intro">
+          The engineering exists because the agency needed it. The agency work stands on
+          its own.
+        </p>
+        <ul class="svc-grid">
+          <li><h3>Social media marketing</h3><p>Channel strategy, publishing and community management.</p></li>
+          <li><h3>Search engine optimisation</h3><p>Technical, on-page and authority work measured on traffic that converts.</p></li>
+          <li><h3>Content marketing</h3><p>Editorial planning and production built around a real audience.</p></li>
+          <li><h3>Email marketing</h3><p>Lifecycle campaigns, segmentation and retention programmes.</p></li>
+          <li><h3>PPC advertising</h3><p>Paid search and social, managed to cost per acquisition.</p></li>
+          <li><h3>Web development</h3><p>Marketing sites and applications, fast and accessible by default.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ────────────────────────── CONTACT ────────────────────────── -->
+  <section class="section contact" id="contact" aria-labelledby="contact-h">
+    <div class="wrap contact-inner">
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h2 id="contact-h">Let&rsquo;s elevate your unique brand.</h2>
+        <p class="lead">
+          Whether you need a campaign, a platform, or an honest opinion about the
+          difference &mdash; start a conversation.
+        </p>
+      </div>
+      <ul class="contact-list">
+        <li>
+          <span class="c-label">Web</span>
+          <a class="c-value" href="https://justmedms.com">justmedms.com</a>
+        </li>
+        <li>
+          <span class="c-label">Technical support</span>
+          <a class="c-value" href="mailto:it.support@justmedms.com">it.support@justmedms.com</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p class="foot-brand">
+      <span class="foot-name">JustMe Digital Marketing Services</span>
+      <span class="foot-tag">Let&rsquo;s Elevate Your Unique Brand</span>
+    </p>
+    <p class="foot-note">
+      Platform source repositories are private commercial software and are not published.
+      This page describes architecture and capability only.
+    </p>
+    <p class="foot-legal">
+      <span>&copy; 2026 JustMe Digital Marketing Services. All rights reserved.</span>
+      <a href="mailto:it.support@justmedms.com">it.support@justmedms.com</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
